@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Osagbai Unuigbe — IT Student & Tech Enthusiast</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --accent: #4fffb0;
+    --accent2: #7b5ea7;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --border: #222230;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(79,255,176,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(79,255,176,0.3);
+    padding: 0.4rem 1rem;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero-name span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    gap: 1rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .btn {
+    padding: 0.85rem 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: #3de89d; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* SECTION COMMON */
+  section {
+    padding: 6rem 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-key { color: var(--muted); letter-spacing: 0.05em; }
+  .info-val { color: var(--text); text-align: right; }
+  .info-val.accent { color: var(--accent); }
+
+  /* EXPERIENCE */
+  .timeline {
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    padding-left: 2.5rem;
+    padding-bottom: 3rem;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 8px;
+    width: 9px; height: 9px;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+
+  .timeline-date {
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-company {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .timeline-duties {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .timeline-duties li {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.6;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .timeline-duties li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1rem 1.2rem;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    transition: all 0.2s;
+  }
+
+  .skill-chip:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    background: rgba(79,255,176,0.05);
+  }
+
+  .skill-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* TECH */
+  .tech-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .tech-badge {
+    font-size: 0.75rem;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--accent2);
+    color: #c0b0d8;
+    background: rgba(123,94,167,0.1);
+    letter-spacing: 0.05em;
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: border-color 0.2s;
+  }
+
+  .edu-card:hover { border-color: var(--accent); }
+
+  .edu-badge {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(79,255,176,0.3);
+    padding: 0.25rem 0.75rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .edu-school {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-degree {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .edu-detail {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .edu-detail strong { color: var(--accent); }
+
+  /* AWARDS */
+  .awards-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .award-item {
+    background: linear-gradient(135deg, rgba(79,255,176,0.08), rgba(123,94,167,0.08));
+    border: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .award-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .award-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+  .award-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+
+  /* CONTACT */
+  #contact {
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-email {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    display: block;
+    margin: 1.5rem 0;
+    transition: opacity 0.2s;
+  }
+
+  .contact-email:hover { opacity: 0.7; }
+
+  .contact-phone {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  @media (max-width: 768px) {
+    .about-grid, .edu-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">OU_</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="container">
+    <div class="hero-glow"></div>
+    <div class="hero-tag">Available for Internships &amp; Opportunities</div>
+    <h1 class="hero-name">Osagbai<br><span>Unuigbe</span></h1>
+    <p class="hero-subtitle">First-year Information Technology student at William Paterson University. Passionate about tech in healthcare &amp; business. Dean's List honoree with hands-on industry experience.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">3.675</div>
+        <div class="stat-label">GPA</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years Work Exp.</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2028</div>
+        <div class="stat-label">Expected Grad.</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get In Touch</a>
+      <a href="#experience" class="btn btn-outline">View Experience</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>I'm a <strong>highly motivated IT student</strong> at William Paterson University with a strong foundation in customer service, problem-solving, and team leadership. I bring both technical curiosity and real-world experience to every challenge.</p>
+        <p>Currently working as a <strong>Pharmacy Technician at CVS</strong>, I've developed strong attention to detail, compliance awareness, and communication skills — all directly transferable to the tech world.</p>
+        <p>I'm actively <strong>exploring certifications in IT and cybersecurity</strong> and am particularly interested in how technology intersects with healthcare and business operations.</p>
+        <div class="tech-badges">
+          <span class="tech-badge">Python</span>
+          <span class="tech-badge">Java</span>
+          <span class="tech-badge">Microsoft Office</span>
+          <span class="tech-badge">Cybersecurity (Learning)</span>
+          <span class="tech-badge">HIPAA Compliance</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-row">
+          <span class="info-key">Location</span>
+          <span class="info-val">Williamstown, NJ</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">University</span>
+          <span class="info-val">William Paterson</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Major</span>
+          <span class="info-val">B.S. Information Technology</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">GPA</span>
+          <span class="info-val accent">3.675 — Dean's List</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Current Role</span>
+          <span class="info-val">Pharmacy Technician</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Email</span>
+          <span class="info-val">osagbaiu@gmail.com</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Phone</span>
+          <span class="info-val">856-739-2339</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Work History</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">January 2025 — Present</div>
+        <div class="timeline-role">Pharmacy Technician</div>
+        <div class="timeline-company">CVS Pharmacy · Glassboro, NJ</div>
+        <ul class="timeline-duties">
+          <li>Receive, review, and enter prescription orders into the pharmacy system with accuracy</li>
+          <li>Collaborate with pharmacists to verify prescriptions and ensure patient safety</li>
+          <li>Process insurance claims and resolve coverage issues by contacting providers</li>
+          <li>Maintain full HIPAA compliance and adhere to NJ pharmacy laws and CVS policies</li>
+          <li>Monitor inventory, remove expired medications, and assist customers with copayments</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">June 2023 — February 2024</div>
+        <div class="timeline-role">Sales Associate</div>
+        <div class="timeline-company">Five Below · Turnersville, NJ</div>
+        <ul class="timeline-duties">
+          <li>Drove store sales by assisting customers and offering personalized product recommendations</li>
+          <li>Managed stock and organized the sales floor to optimize product visibility</li>
+          <li>Worked collaboratively with team members to maintain a positive store environment</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">June 2021 — August 2021</div>
+        <div class="timeline-role">Kitchen Staff</div>
+        <div class="timeline-company">Tall Pines Day Camp · Williamstown, NJ</div>
+        <ul class="timeline-duties">
+          <li>Assisted in planning, preparing, and serving balanced meals and snacks to campers and staff</li>
+          <li>Maintained high kitchen cleanliness standards and proper food storage practices</li>
+          <li>Monitored food supplies and assisted with inventory control</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Capabilities</div>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid reveal">
+      <div class="skill-chip"><span class="skill-dot"></span>Customer Service</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Problem-Solving</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Inventory Management</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Insurance Coordination</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Compliance & Safety</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Time Management</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Communication</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Teamwork</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Cash Handling</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Attention to Detail</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Leadership</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Teaching & Mentorship</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Basic Python & Java</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Microsoft Office Suite</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Adaptability</div>
+      <div class="skill-chip"><span class="skill-dot"></span>Sales Skills</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <span class="edu-badge">Current · 2024–2028</span>
+        <div class="edu-school">William Paterson University</div>
+        <div class="edu-degree">B.S. in Information Technology · Wayne, NJ</div>
+        <div class="edu-detail">
+          <strong>GPA: 3.675</strong> — Dean's List honoree<br><br>
+          Exploring certifications in IT and cybersecurity. Focused on the intersection of technology with healthcare and business systems.
+        </div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-badge">Graduated · 2020–2024</span>
+        <div class="edu-school">Williamstown High School</div>
+        <div class="edu-degree">High School Diploma · Williamstown, NJ</div>
+        <div class="edu-detail">
+          <strong>GPA: 3.3</strong><br><br>
+          Member of the African American Cultural Society (2022–2024).<br><br>
+          Varsity Basketball — Williamstown Braves (2023–2024). Led team in blocks averaging 1.1 per game.
+        </div>
+      </div>
+    </div>
+
+    <div class="awards-row reveal">
+      <div class="award-item">
+        <div class="award-icon">🏆</div>
+        <div class="award-title">Dean's List</div>
+        <div class="award-desc">William Paterson University, Fall 2024. Achieved a 3.675 GPA in first semester.</div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">🏀</div>
+        <div class="award-title">Varsity Basketball</div>
+        <div class="award-desc">Led the Williamstown Braves in blocks, averaging 1.1 blocks per game (2023–2024 season).</div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">🌍</div>
+        <div class="award-title">Cultural Leadership</div>
+        <div class="award-desc">Active member of the African American Cultural Society at Williamstown High School (2022–2024).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner reveal">
+      <div class="section-label" style="justify-content:center;">Contact</div>
+      <h2 class="section-title">Let's Connect</h2>
+      <p style="color:var(--muted);font-size:0.85rem;line-height:1.7;margin-bottom:1.5rem;">
+        I'm currently open to internships, entry-level IT roles, and any opportunities that let me grow in the tech space. Feel free to reach out!
+      </p>
+      <a href="mailto:osagbaiu@gmail.com" class="contact-email">osagbaiu@gmail.com</a>
+      <div class="contact-phone">📞 856-739-2339 · Williamstown, NJ 08094</div>
+      <a href="mailto:osagbaiu@gmail.com" class="btn btn-primary">Say Hello →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Osagbai Unuigbe · Built from resume · William Paterson University</p>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Staggered skill chips on hover
+  document.querySelectorAll('.skill-chip').forEach((chip, i) => {
+    chip.style.transitionDelay = `${i * 20}ms`;
+  });
+</script>
+</body>
+</html>
